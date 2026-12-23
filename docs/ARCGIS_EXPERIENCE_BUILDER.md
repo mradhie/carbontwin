@@ -1,9 +1,12 @@
 # ArcGIS Experience Builder
 
-1. Publish to GitHub Pages and open the HTTPS URL on its own first.
-2. In Experience Builder add an **Embed** widget and paste `https://<account>.github.io/<repository>/?embed=1`.
-3. Make it full width and at least 640 px high. Below 1,080 px wide the app switches to Setup / Map / Results views.
-4. Preview in a private window. Test drawing, dates, a scenario and a download. If downloads are blocked, use the "open in a new tab" link under Methods & export.
-5. Add text on the problem, data, method, limits and the synthetic-data notice.
+1. In GitHub: Settings > Pages > Source: GitHub Actions, then run the workflow again.
+2. Add three pages in Experience Builder. On each, add an **Embed** widget, choose URL and paste one of:
+   - `https://mradhie.github.io/carbontwin/story.html?embed=1`
+   - `https://mradhie.github.io/carbontwin/?embed=1`
+   - `https://mradhie.github.io/carbontwin/dashboard.html?embed=1`
+3. Set the widget to full width and at least 700 px high.
 
-The embed is an iframe. It cannot read the experience's maps, sign-in or data. Embedding was tested in a local iframe, not in Experience Builder.
+`embed=1` hides the logo; the page links stay, so one widget is enough if you prefer. If the browser blocks storage inside an iframe, "Open in dashboard" cannot carry a drawn area over; places from the list still work through links.
+
+The GitHub Pages address and the embedding have not been tested, because Pages is not enabled yet.

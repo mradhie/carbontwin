@@ -5,8 +5,8 @@ COPY backend/requirements.lock .
 RUN pip install --no-cache-dir -r requirements.lock
 COPY backend/app app
 COPY backend/migrations migrations
+COPY backend/demo_data demo_data
 COPY scripts ../scripts
-COPY frontend/public/demo ../frontend/public/demo
 RUN useradd -r app && mkdir -p /srv/data/private && chown -R app /srv/data
 USER app
 EXPOSE 8000

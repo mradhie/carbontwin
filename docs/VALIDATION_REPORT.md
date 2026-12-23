@@ -1,6 +1,23 @@
 # Validation report
 
-Date: 2026-12-23. All data are synthetic. These tests show that the software calculates as specified. **They do not show that any result is true for a real place.**
+## Public site on open data, 2026-12-23
+
+| Check | Result |
+|---|---|
+| Model tests | 48 passed |
+| Production build in headless Chromium: three pages, live Esri tiles, drawing, upload, export, Malay, phone width, embed | 8 passed |
+
+For seven places the browser model was compared with a separate Python calculation from the full-resolution sources: area within 0.01 %, biomass within 0.5 %, road length by class within 1 % (or 0.1 km), land classes within 3 % (or 0.2 % of the place).
+
+**This shows that the arithmetic is right, not that the CO2 is right.** No total has been compared with fuel sales, a local inventory or field plots. TomTom was tested with a simulated reply, not a real key.
+
+Main weaknesses, largest first: 66 % of mapped road length in the district has no volume; most of the total comes from one modelled volume; speed is assumed; UK vehicle factors; forest growth rates applied to urban trees.
+
+The Skudai counts swing sharply (149,199 in 2018, 88,738 in 2019, 42,046 in 2021). They are used as published. Part of that may be a change in counting.
+
+## Optional API
+
+All data in this section are synthetic. These tests show that the software calculates as specified. **They do not show that any result is true for a real place.**
 
 ## Tests run
 
@@ -8,9 +25,6 @@ Date: 2026-12-23. All data are synthetic. These tests show that the software cal
 |---|---|
 | Backend: numerics, engine, API, provider (mocked), forecast | 50 passed |
 | Backend: PostGIS import, isolation, quota, collector | 8 passed |
-| Browser engine, including 10 parity cases and a scenario against Python (1e-6) | 17 passed |
-| Production build in headless Chromium below a sub-path | 7 passed |
-| UI connected to a local API with PostGIS | 1 passed |
 | Docker Compose stack against the fixture | Same totals to 12 digits |
 
 The known answers in blueprint section 13 (1-12) are covered: clipping, holes, 40 kg CO2 case, half-hour overlap, time zone, 23.5 t C, 60 t C, 0.767123 t CO2, balance of 4, conservation over grid, road, category and time.

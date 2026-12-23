@@ -15,3 +15,9 @@
 | Synthetic factors cannot be imported into the real project | Prevents test coefficients from appearing in real results. |
 | PROJ and GDAL variables are cleared inside the app process | PostgreSQL 13 on the development PC points `PROJ_LIB` at an incompatible database. |
 | Section 9.3 optimisation is not built | The blueprint marks it optional, after core validation with real data. |
+| Public site moved to open data; synthetic data left only in the API tests | User request, 2026-12-23. |
+| Site rebuilt as Story, Analysis and Dashboard, all calculated in the browser | User request. The old page and its API mode were removed; they remain in Git history. |
+| Roads without a published count stay out of the total | Inventing volumes would hide the gap. Users can enter their own. |
+| The balance is shown below 80 % road coverage, with the coverage beside it | Only about a third of road length has a volume, so the old rule would always hide it. |
+| No machine-learning forecast on the public site | Ten yearly counts per station cannot support one. The scenario is labelled as what-if. |
+| Live speeds use the visitor's key and are not stored | TomTom's storage terms could not be confirmed, and a public page cannot keep a shared key secret. |

@@ -6,7 +6,7 @@ from app.engine import analyse
 from datetime import datetime, timezone
 
 s, now = DemoStore(), datetime(2026, 12, 23, 4, tzinfo=timezone.utc)
-areas = {f"case{i}": c["request"]["aoi"] for i, c in enumerate(json.loads((_bootstrap.ROOT / "frontend/tests/parity.json").read_text())["cases"][:4])}
+areas = {f"case{i}": c for i, c in enumerate(json.loads((_bootstrap.ROOT / "backend/tests/benchmark_areas.json").read_text()))}
 data = next(d["sha256"] for d in s.manifest["datasets"] if d["file"] == "traffic.json")[:12]
 rows = []
 rd = lambda x, n: "" if x is None else round(x, n)  # empty = not available

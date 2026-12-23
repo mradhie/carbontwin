@@ -1,5 +1,4 @@
-"""AOI analysis. The browser demo engine (frontend/src/engine/demoEngine.ts) follows the same steps
-and is checked against this module by a parity fixture."""
+"""AOI analysis for the optional API. The public site uses frontend/src/core/model.ts instead."""
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo

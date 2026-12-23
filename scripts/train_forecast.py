@@ -1,6 +1,6 @@
 """Train and backtest the traffic forecast.
 
---source demo      synthetic pipeline test; writes frontend/public/demo/forecast.json
+--source demo      synthetic pipeline test; writes backend/demo_data/forecast.json
 --source postgis   authorised real data; writes artifacts/ and refuses if the gate fails
 """
 import argparse, json, platform

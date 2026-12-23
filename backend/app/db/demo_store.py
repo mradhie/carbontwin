@@ -8,7 +8,7 @@ from shapely.geometry import shape
 from ..spatial.core import to_m
 from ..timeutil import parse_utc
 
-DEMO_DIR = Path(__file__).resolve().parents[3] / "frontend/public/demo"
+DEMO_DIR = Path(__file__).resolve().parents[2] / "demo_data"
 
 
 def raster_cells(r):

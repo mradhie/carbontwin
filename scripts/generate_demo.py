@@ -11,7 +11,7 @@ from shapely.geometry import Polygon, box
 from shapely import transform
 from shapely.ops import unary_union
 
-OUT = Path(__file__).resolve().parents[1] / "frontend/public/demo"
+OUT = Path(__file__).resolve().parents[1] / "backend/demo_data"
 FWD = Transformer.from_crs(4326, 32648, always_xy=True).transform
 LON0, LAT0, LON1, LAT1 = 103.630, 1.545, 103.650, 1.565
 START_UTC = "2026-09-27T16:00:00Z"  # Monday 2026-09-28 00:00 in Kuala Lumpur

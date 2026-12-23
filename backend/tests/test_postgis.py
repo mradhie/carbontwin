@@ -65,7 +65,7 @@ def test_real_import_isolation_and_wgs84_raster(db, tmp_path):
         with pytest.raises(im.ImportError_, match=msg):
             im.import_speeds(URL, "real", csv, "own")
     with pytest.raises(im.ImportError_, match="Synthetic"):
-        im.import_factors(URL, "real", im.ROOT / "frontend/public/demo/factors.json", "x")
+        im.import_factors(URL, "real", im.ROOT / "backend/demo_data/factors.json", "x")
     f = d / "agb84.tif"; px = 1 / 1125  # ~100 m, the ESA CCI grid spacing
     with rasterio.open(f, "w", driver="GTiff", height=40, width=40, count=1, dtype="float32", crs="EPSG:4326", nodata=-1, transform=from_origin(103.69, 1.515, px, px)) as ds:
         ds.write(np.full((40, 40), 100, "float32"), 1)
