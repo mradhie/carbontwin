@@ -1,3 +1,4 @@
 * text=auto eol=lf
 backend/demo_data/* -text
 *.png binary
+frontend/public/data/* -text
