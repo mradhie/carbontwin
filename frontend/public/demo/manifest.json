@@ -1,0 +1,105 @@
+{
+ "project": "demo",
+ "provenance": "synthetic_demo",
+ "seed": 2027,
+ "timezone": "Asia/Kuala_Lumpur",
+ "coverage": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     103.63,
+     1.545
+    ],
+    [
+     103.65,
+     1.545
+    ],
+    [
+     103.65,
+     1.565
+    ],
+    [
+     103.63,
+     1.565
+    ],
+    [
+     103.63,
+     1.545
+    ]
+   ]
+  ]
+ },
+ "metric_crs": "EPSG:32648",
+ "vegetation_year": 2025,
+ "traffic_dates": [
+  "2026-09-28",
+  "2026-12-20"
+ ],
+ "datasets": [
+  {
+   "file": "roads.geojson",
+   "title": "Synthetic directed roads",
+   "vintage": "2026",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "d913dda6fcc4dca901a9cd149acf462a36de468e88459b9ca93a3ed92d2b085d"
+  },
+  {
+   "file": "landuse.geojson",
+   "title": "Synthetic land use",
+   "vintage": "2025",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "0ce3b78532f7015513fbafa48a6e96019c92c2aee8d12752af2e149c679cb5df"
+  },
+  {
+   "file": "vegetation.geojson",
+   "title": "Synthetic vegetation classes",
+   "vintage": "2025",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "f5d2e9c2fdbcda63f373d6adb24e6bb6e622edeb27685fbd3c10e6cadd747a57"
+  },
+  {
+   "file": "agb.json",
+   "title": "Synthetic biomass grid",
+   "vintage": "2024",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "31f9747e18c425afe163e35c326709350e84a368a2a92b94fce78d67adc09d56"
+  },
+  {
+   "file": "profiles.json",
+   "title": "Synthetic AADT and hourly profiles",
+   "vintage": "2026",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "d218bf8240ab929e9d1c22377fbfba5adca896c483d8803b0858c81dc74ca074"
+  },
+  {
+   "file": "traffic.json",
+   "title": "Synthetic hourly speed and counts",
+   "vintage": "2026-09-28 to 2026-12-20",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "8814c26e253a267e6db3066e15b50cba615f50b0ec5771ab04881e45eeca9c39"
+  },
+  {
+   "file": "factors.json",
+   "title": "Synthetic emission and carbon coefficients",
+   "vintage": "synthetic-1",
+   "source": "scripts/generate_demo.py",
+   "license": "Project demo data",
+   "provenance": "synthetic_demo",
+   "sha256": "e8d9e7eb528eb04f07afee1f1aad11dd90f8a8f646d913ab77bec68568a90fed"
+  }
+ ],
+ "notice": "All demo data are synthetic. They do not describe real traffic, vegetation or emissions in Johor."
+}
