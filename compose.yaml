@@ -1,0 +1,40 @@
+# docker compose up --build        -> PostGIS + API with the synthetic demo on http://127.0.0.1:8000
+name: carbontwin
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: carbontwin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    # No published port: only the other services can reach the database.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d carbontwin"]
+      interval: 3s
+      retries: 40
+  init:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    image: carbontwin-api
+    env_file: [{ path: .env, required: false }]
+    environment: &dbenv
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/carbontwin
+      RASTER_DIR: /srv/data/private
+    command: sh -c "python -m app.db.migrate && python ../scripts/load_demo.py"
+    volumes: [rasters:/srv/data/private]
+    depends_on: { db: { condition: service_healthy } }
+  api:
+    image: carbontwin-api
+    env_file: [{ path: .env, required: false }]
+    environment: *dbenv
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [rasters:/srv/data/private]
+    restart: unless-stopped
+    depends_on: { init: { condition: service_completed_successfully } }
+  collector:   # docker compose --profile live up. Exits unless every flag in .env allows it.
+    profiles: [live]
+    image: carbontwin-api
+    env_file: [{ path: .env, required: false }]
+    environment: *dbenv
+    command: python -m app.ingestion.collector
+    depends_on: { init: { condition: service_completed_successfully } }
+volumes: { dbdata: {}, rasters: {} }
